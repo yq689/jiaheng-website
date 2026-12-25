@@ -1017,9 +1017,11 @@
   });
   const dots = dotsBox.querySelectorAll("button");
 
-  function hydrateSlide(el){
-    const bg = el.dataset.bg;
-    if(bg && !el.style.backgroundImage) el.style.backgroundImage = "url('" + bg + "')";
+  function hydrateSlide(slide){
+    const bgEl = slide.querySelector(".bg");
+    if(!bgEl) return;
+    const bg = bgEl.dataset.bg;
+    if(bg && !bgEl.style.backgroundImage) bgEl.style.backgroundImage = "url('" + bg + "')";
   }
   hydrateSlide(slides[0]);
   const warmRest = () => { slides.forEach(hydrateSlide); };
@@ -1028,10 +1030,10 @@
   slides.forEach(el => el.addEventListener("pointerenter", () => hydrateSlide(el), {once:true}));
 
   function go(i){
-    hydrateSlide(slides[cur]);
     slides[cur].classList.remove("active");
     dots[cur].classList.remove("active");
     cur = (i + slides.length) % slides.length;
+    hydrateSlide(slides[cur]);
     slides[cur].classList.add("active");
     dots[cur].classList.add("active");
     elapsed = 0;
